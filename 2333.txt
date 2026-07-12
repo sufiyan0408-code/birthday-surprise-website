@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday ❤️</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<!-- ================= LOADER ================= -->
+
+<section id="loader">
+
+    <div class="loader-content">
+
+        <div class="gift-loader">
+            🎁
+        </div>
+
+        <h1>Preparing your surprise...</h1>
+
+        <div class="loading-bar">
+
+            <span></span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PARTICLES ================= -->
+
+<div id="particles"></div>
+
+<div class="aurora">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+<!-- ================= MUSIC ================= -->
+
+<audio id="bgMusic" loop>
+
+    <source src="assets/music/birthday.mp3" type="audio/mpeg">
+
+</audio>
+
+<!-- ================= LANDING ================= -->
+
+<section id="landing" class="page active">
+
+    <div class="glass-card">
+
+        <p class="small-title">
+            ✨ A little surprise made with love
+        </p>
+
+        <h1>
+
+            Happy Birthday
+
+            <span id="friendName">
+
+                My Friend
+
+            </span>
+
+        </h1>
+
+        <p class="subtitle">
+
+            Before opening your gift...
+
+            complete one tiny challenge.
+
+        </p>
+
+        <button id="startButton">
+
+            Open Your Gift
+
+            <i class="ri-arrow-right-line"></i>
+
+        </button>
+
+    </div>
+
+    <div class="floating-hearts">
+
+        <span>❤️</span>
+        <span>💖</span>
+        <span>💕</span>
+        <span>💗</span>
+        <span>💓</span>
+        <span>💝</span>
+
+    </div>
+
+</section>
+
+<!-- ================= GAME ================= -->
+
+<section id="game" class="page hidden">
+
+    <div class="glass-card game-card">
+
+        <h2>
+
+            Collect 15 Hearts
+
+        </h2>
+
+        <p>
+
+            Move your mouse and catch the falling hearts.
+
+        </p>
+
+        <div class="scoreboard">
+
+            <div>
+
+                ❤️ Score
+
+                <span id="score">
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div>
+
+                ⏳ Time
+
+                <span id="timer">
+
+                    30
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div id="gameArea">
+
+            <div id="basket">
+
+                🧺
+
+            </div>
+
+        </div>
+
+        <button id="continueBtn" class="hidden">
+
+            Continue
+
+            <i class="ri-arrow-right-line"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= BIRTHDAY REVEAL ================= -->
+
+<section id="reveal" class="page hidden">
+
+    <div class="glass-card">
+
+        <h2 class="bigTitle">
+
+            🎉 HAPPY BIRTHDAY 🎉
+
+        </h2>
+
+        <h1 class="birthdayName">
+
+            My Best Friend ❤️
+
+        </h1>
+
+        <p>
+
+            Today is all about celebrating you.
+
+        </p>
+
+        <button id="letterButton">
+
+            Read Your Letter
+
+        </button>
+
+    </div>
+
+    <canvas id="fireworks"></canvas>
+
+</section>

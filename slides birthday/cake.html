@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Cake</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="slides-shell">
+    <header class="slides-header">
+      <p class="eyebrow">Cake Time</p>
+      <h1>Blow out the candles</h1>
+      <p class="cake-note">Tap the cake to blow the candles and celebrate the birthday with light and wishes.</p>
+    </header>
+
+    <section class="cake-stage" id="cakeStage">
+      <div class="cake-box">
+        <div class="cake-layer cake-bottom"></div>
+        <div class="cake-layer cake-top"></div>
+        <div class="candles">
+          <span class="candle">🕯️</span>
+          <span class="candle">🕯️</span>
+          <span class="candle">🕯️</span>
+        </div>
+      </div>
+      <button id="blowButton" class="next-page-button">Blow the candles</button>
+    </section>
+
+    <section class="cake-result hidden" id="cakeResult">
+      <h2>Happy Birthday!</h2>
+      <p>Your wish has been made. Hope the day is full of smiles, friends, and cake.</p>
+    </section>
+
+    <footer class="slides-footer">
+      <p>If you want, refresh to play again.</p>
+    </footer>
+  </main>
+
+  <script>
+    const blowButton = document.getElementById('blowButton');
+    const cakeResult = document.getElementById('cakeResult');
+    const candles = document.querySelectorAll('.candle');
+
+    blowButton.addEventListener('click', () => {
+      candles.forEach((candle) => {
+        candle.textContent = '✨';
+      });
+      blowButton.disabled = true;
+      blowButton.textContent = 'Candles blown!';
+      cakeResult.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

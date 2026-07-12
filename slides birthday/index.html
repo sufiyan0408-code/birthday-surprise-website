@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Slides</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="slides-shell">
+    <header class="slides-header">
+      <p class="eyebrow">Birthday Celebration</p>
+      <h1>Play the birthday game</h1>
+      <p>Pop every balloon, then see your birthday message and move on to cake and candles.</p>
+    </header>
+
+    <section class="game-panel" id="gamePanel">
+      <p class="game-instruction">Tap all the balloons to complete the game. After the last balloon pops, your birthday greeting appears.</p>
+      <div class="balloon-grid">
+        <button type="button" class="balloon" data-balloon="1">🎈</button>
+        <button type="button" class="balloon" data-balloon="2">🎈</button>
+        <button type="button" class="balloon" data-balloon="3">🎈</button>
+        <button type="button" class="balloon" data-balloon="4">🎈</button>
+      </div>
+    </section>
+
+    <section class="complete-card hidden" id="completeCard">
+      <h2>Happy Birthday!</h2>
+      <p>Great job! You finished the game, and now it’s time to celebrate with cake.</p>
+      <a class="next-page-button" href="cake.html">Go to the cake</a>
+    </section>
+
+    <footer class="slides-footer">
+      <p>Complete the game to continue to the next birthday page.</p>
+    </footer>
+  </main>
+
+  <script>
+    const balloons = document.querySelectorAll('.balloon');
+    const completeCard = document.getElementById('completeCard');
+    const gamePanel = document.getElementById('gamePanel');
+    let poppedCount = 0;
+
+    balloons.forEach((balloon) => {
+      balloon.addEventListener('click', () => {
+        if (balloon.classList.contains('popped')) {
+          return;
+        }
+
+        balloon.classList.add('popped');
+        balloon.textContent = '💥';
+        balloon.disabled = true;
+        poppedCount += 1;
+
+        if (poppedCount === balloons.length) {
+          gamePanel.classList.add('hidden');
+          completeCard.classList.remove('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <section id="loader" class="page active loader-page">
+      <div class="loader-card">
+        <div class="gift-icon">🎁</div>
+        <h1>Preparing your surprise...</h1>
+        <div class="loading-bar"><span></span></div>
+        <p>One moment while your birthday adventure warms up.</p>
+      </div>
+    </section>
+
+    <section id="landing" class="page hidden">
+      <div class="glass-card">
+        <p class="small-title">✨ A little surprise made with love</p>
+        <h1>Happy Birthday, <span id="friendName">My Friend</span>!</h1>
+        <p class="subtitle">
+          Before opening your gift, complete one tiny challenge and discover a story,
+          a cake, and a final surprise.
+        </p>
+        <button id="startButton">Open Your Gift</button>
+      </div>
+    </section>
+
+    <section id="game" class="page hidden">
+      <div class="glass-card game-card">
+        <h2>Catch 15 Hearts</h2>
+        <p>Move your mouse over the game area and capture the falling hearts.</p>
+        <div class="scoreboard">
+          <div><span>❤️ Score</span><strong id="score">0</strong></div>
+          <div><span>⏳ Time</span><strong id="timer">30</strong></div>
+        </div>
+        <div id="gameArea">
+          <div id="basket">🧺</div>
+        </div>
+        <button id="continueBtn" class="hidden">Continue</button>
+      </div>
+    </section>
+
+    <section id="reveal" class="page hidden">
+      <div class="glass-card">
+        <h2>🎉 HAPPY BIRTHDAY 🎉</h2>
+        <h1 class="birthdayName">My Best Friend ❤️</h1>
+        <p>Today is all about celebrating you and the moments we share.</p>
+        <button id="letterButton">Read Your Letter</button>
+      </div>
+    </section>
+
+    <section id="letter" class="page hidden">
+      <div class="glass-card letter-card">
+        <h2>Your Letter</h2>
+        <p>Dear friend,</p>
+        <p>
+          Every laugh, memory, and quiet moment with you feels like a gift.
+          You brighten every day and make ordinary moments unforgettable.
+        </p>
+        <p>
+          Thank you for being the person who listens, who supports, and who
+          brings warmth to every room. May today be full of smiles, cake,
+          and surprises.
+        </p>
+        <button id="viewGalleryBtn">View the Gallery</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="page hidden">
+      <div class="glass-card gallery-card">
+        <h2>Memory Gallery</h2>
+        <div class="photo-grid">
+          <div class="photo-card"><span>🌸</span><p>Our first adventure</p></div>
+          <div class="photo-card"><span>🎈</span><p>Birthday smiles</p></div>
+          <div class="photo-card"><span>🎶</span><p>Happy moments</p></div>
+          <div class="photo-card"><span>✨</span><p>Always together</p></div>
+        </div>
+        <button id="seeCakeBtn">See the Cake</button>
+      </div>
+    </section>
+
+    <section id="cake" class="page hidden">
+      <div class="glass-card cake-card">
+        <h2>Cake Celebration</h2>
+        <div class="cake">
+          <div class="cake-layer layer-top"></div>
+          <div class="cake-layer layer-middle"></div>
+          <div class="cake-layer layer-bottom"></div>
+          <div class="cake-icing"></div>
+          <div class="candle"></div>
+          <div class="flame"></div>
+        </div>
+        <p>Make a wish, blow out the candles, and enjoy every slice of joy.</p>
+        <button id="celebrateBtn">Final Surprise</button>
+      </div>
+    </section>
+
+    <section id="final" class="page hidden">
+      <div class="glass-card final-card">
+        <h2>🎊 Surprise!</h2>
+        <p>The best gift is the joy we share. Happy birthday to someone special.</p>
+        <button id="replayBtn">Play Again</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

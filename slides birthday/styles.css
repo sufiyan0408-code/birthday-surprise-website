@@ -1,0 +1,186 @@
+:root {
+  color-scheme: dark;
+  background: radial-gradient(circle at top, #fcc7de, #6b4b9a 70%);
+  color: #111827;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.95), rgba(248, 207, 243, 0.95) 40%, #e8c4f6 100%);
+  color: #1f1f3d;
+}
+
+.slides-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.slides-header {
+  text-align: center;
+  padding: 28px 22px;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(75, 32, 110, 0.12);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #8e5f9b;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.slides-header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+}
+
+.slides-header p {
+  margin: 0;
+  color: #5f4a76;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.slides-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.slide-card {
+  padding: 24px 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 26px;
+  border: 1px solid rgba(149, 112, 191, 0.16);
+  box-shadow: 0 16px 36px rgba(98, 58, 121, 0.1);
+}
+
+.slide-number {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d462c4, #9f5ca8);
+  color: white;
+  font-weight: 700;
+}
+
+.slide-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.slide-card p {
+  margin: 0;
+  line-height: 1.75;
+  color: #584267;
+}
+
+.game-panel,
+.complete-card,
+.cake-stage,
+.cake-result {
+  margin-top: 28px;
+  padding: 24px 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 28px;
+  border: 1px solid rgba(149, 112, 191, 0.16);
+  box-shadow: 0 18px 42px rgba(98, 58, 121, 0.08);
+}
+
+.game-instruction,
+.cake-note {
+  margin: 0 0 22px;
+  color: #5f4a76;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.balloon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.balloon {
+  font-size: 2.2rem;
+  width: 100%;
+  min-height: 96px;
+  border: 2px solid rgba(159, 92, 168, 0.24);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(244, 214, 243, 0.95));
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.balloon:hover:not(.popped) {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 28px rgba(149, 92, 191, 0.14);
+}
+
+.balloon.popped {
+  opacity: 0.5;
+  background: rgba(255, 255, 255, 0.62);
+  cursor: default;
+}
+
+.hidden {
+  display: none;
+}
+
+.next-page-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d462c4, #9f5ca8);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.next-page-button:hover,
+.next-page-button:focus-visible {
+  transform: translateY(-2px);
+}
+
+.slides-footer {
+  margin-top: 32px;
+  padding: 18px 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(149, 112, 191, 0.12);
+  color: #5f4a76;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .slides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .slides-shell {
+    padding: 24px 16px 32px;
+  }
+
+  .slides-grid {
+    grid-template-columns: 1fr;
+  }
+}
