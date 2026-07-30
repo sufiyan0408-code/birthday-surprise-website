@@ -38,11 +38,12 @@ let width = 0;
 let height = 0;
 
 function resizeCanvas() {
-  width = canvas.clientWidth;
-  height = canvas.clientHeight;
+  // Use client size so CSS-scaled canvas works on mobile
+  width = canvas.clientWidth || window.innerWidth;
+  height = canvas.clientHeight || window.innerHeight;
   const ratio = window.devicePixelRatio || 1;
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
+  canvas.width = Math.max(1, Math.floor(width * ratio));
+  canvas.height = Math.max(1, Math.floor(height * ratio));
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 }
 
@@ -72,6 +73,7 @@ function hideLoader() {
 }
 
 function showToast(message) {
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add('visible');
   clearTimeout(showToast.timeoutId);
@@ -85,30 +87,33 @@ function resetGame() {
   timeLeft = 30;
   updateScore();
   updateTimer();
-  continueBtn.classList.add('hidden');
+  continueBtn && continueBtn.classList.add('hidden');
 
-  const activeHearts = gameArea.querySelectorAll('.heart');
+  const activeHearts = gameArea ? gameArea.querySelectorAll('.heart') : [];
   activeHearts.forEach((heart) => heart.remove());
 
   if (animationFrame) {
     cancelAnimationFrame(animationFrame);
+    animationFrame = null;
   }
 
   if (spawnInterval) {
     clearInterval(spawnInterval);
+    spawnInterval = null;
   }
 
   if (gameInterval) {
     clearInterval(gameInterval);
+    gameInterval = null;
   }
 }
 
 function updateScore() {
-  scoreEl.textContent = score;
+  if (scoreEl) scoreEl.textContent = score;
 }
 
 function updateTimer() {
-  timerEl.textContent = timeLeft;
+  if (timerEl) timerEl.textContent = timeLeft;
 }
 
 function endGame() {
@@ -119,7 +124,9 @@ function endGame() {
   gameActive = false;
   clearInterval(spawnInterval);
   clearInterval(gameInterval);
-  continueBtn.classList.remove('hidden');
+  spawnInterval = null;
+  gameInterval = null;
+  continueBtn && continueBtn.classList.remove('hidden');
 
   if (score >= 15) {
     showToast('Great job! The gift is ready.');
@@ -129,11 +136,12 @@ function endGame() {
 }
 
 function spawnHeart() {
+  if (!gameArea) return null;
   const heart = document.createElement('div');
   heart.className = 'heart';
   heart.textContent = '❤️';
-  const areaWidth = gameArea.clientWidth;
-  const startX = Math.random() * (areaWidth - 42);
+  const areaWidth = gameArea.clientWidth || window.innerWidth;
+  const startX = Math.random() * Math.max(1, (areaWidth - 42));
   heart.style.left = `${startX}px`;
   heart.style.top = '-36px';
   gameArea.appendChild(heart);
@@ -147,15 +155,8 @@ function spawnHeart() {
 }
 
 function startGameAnimation() {
-  const hearts = Array.from(gameArea.querySelectorAll('.heart')).map((element) => ({
-    element,
-    x: parseFloat(element.style.left),
-    y: parseFloat(element.style.top),
-    speed: parseFloat(element.dataset.speed) || 2,
-  }));
-
   function updateHearts() {
-    if (!gameActive) {
+    if (!gameActive || !gameArea) {
       return;
     }
 
@@ -164,8 +165,7 @@ function startGameAnimation() {
     const heartElements = Array.from(gameArea.querySelectorAll('.heart'));
 
     heartElements.forEach((heartElement) => {
-      const currentY = parseFloat(heartElement.style.top);
-      const currentX = parseFloat(heartElement.style.left);
+      const currentY = parseFloat(heartElement.style.top) || 0;
       const speed = parseFloat(heartElement.dataset.speed) || 2;
       const nextY = currentY + speed;
       heartElement.style.top = `${nextY}px`;
@@ -203,11 +203,13 @@ function startGame() {
   resetGame();
   showSection('game');
   gameActive = true;
-  basket.style.left = 'calc(50% - 26px)';
+  if (basket) basket.style.left = 'calc(50% - 26px)';
 
   spawnInterval = setInterval(() => {
     const heartData = spawnHeart();
-    heartData.element.dataset.speed = heartData.speed;
+    if (heartData && heartData.element) {
+      heartData.element.dataset.speed = heartData.speed;
+    }
   }, 700);
 
   gameInterval = setInterval(() => {
@@ -222,11 +224,12 @@ function startGame() {
 }
 
 function handlePointerMove(clientX) {
+  if (!gameArea || !basket) return;
   const areaRect = gameArea.getBoundingClientRect();
   const x = clientX - areaRect.left - basket.clientWidth / 2;
   const minLeft = 8;
   const maxLeft = gameArea.clientWidth - basket.clientWidth - 8;
-  basket.style.left = `${Math.min(Math.max(x, minLeft), maxLeft)}px`;
+  basket.style.left = `${Math.min(Math.max(x, minLeft), Math.max(maxLeft, minLeft))}px`;
 }
 
 function handleMouseMove(event) {
@@ -235,10 +238,46 @@ function handleMouseMove(event) {
 
 function handleTouchMove(event) {
   if (!gameActive) return;
-  event.preventDefault();
-  const touch = event.touches[0];
+  // touchmove might contain multiple touches; use the first
+  const touch = event.touches && event.touches[0];
   if (!touch) return;
   handlePointerMove(touch.clientX);
+}
+
+// Unified pointer events (preferred) with fallbacks
+if (gameArea) {
+  // Prevent default scrolling during gameplay when using touch
+  gameArea.style.touchAction = 'none';
+
+  // Pointer API handles mouse, pen, and touch on supporting browsers
+  gameArea.addEventListener('pointermove', (e) => {
+    if (!gameActive) return;
+    handlePointerMove(e.clientX);
+  }, { passive: true });
+
+  gameArea.addEventListener('pointerdown', (e) => {
+    if (!gameActive) return;
+    handlePointerMove(e.clientX);
+  }, { passive: true });
+
+  // Fallbacks for older browsers
+  gameArea.addEventListener('mousemove', (e) => {
+    if (!gameActive) return;
+    handleMouseMove(e);
+  }, { passive: true });
+
+  gameArea.addEventListener('touchstart', (event) => {
+    if (!gameActive) return;
+    event.preventDefault();
+    handleTouchMove(event);
+  }, { passive: false });
+
+  gameArea.addEventListener('touchmove', (event) => {
+    if (!gameActive) return;
+    // preventDefault kept to stop page scrolling during gameplay on mobile
+    event.preventDefault();
+    handleTouchMove(event);
+  }, { passive: false });
 }
 
 class ConfettiPiece {
@@ -291,7 +330,9 @@ function startConfetti() {
 
   confettiActive = true;
   canvas.style.opacity = '1';
-  confettiPieces = Array.from({ length: 120 }, () => new ConfettiPiece());
+  // Reduce piece count on small screens for performance
+  const count = Math.min(160, Math.max(60, Math.floor((width * height) / 8000)));
+  confettiPieces = Array.from({ length: count }, () => new ConfettiPiece());
   runConfetti();
 }
 
@@ -300,8 +341,9 @@ function stopConfetti() {
   canvas.style.opacity = '0';
   if (confettiAnimation) {
     cancelAnimationFrame(confettiAnimation);
+    confettiAnimation = null;
   }
-  ctx.clearRect(0, 0, width, height);
+  if (ctx) ctx.clearRect(0, 0, width, height);
 }
 
 function runConfetti() {
@@ -317,21 +359,13 @@ function runConfetti() {
   confettiAnimation = requestAnimationFrame(runConfetti);
 }
 
-startButton.addEventListener('click', startGame);
-continueBtn.addEventListener('click', () => showSection('reveal'));
-letterButton.addEventListener('click', () => showSection('letter'));
-viewGalleryBtn.addEventListener('click', () => showSection('gallery'));
-seeCakeBtn.addEventListener('click', () => showSection('cake'));
-celebrateBtn.addEventListener('click', () => showSection('final'));
-replayBtn.addEventListener('click', () => window.location.reload());
-gameArea.addEventListener('mousemove', handleMouseMove);
-gameArea.addEventListener('touchmove', handleTouchMove, { passive: false });
-
-gameArea.addEventListener('touchstart', (event) => {
-  if (!gameActive) return;
-  event.preventDefault();
-  handleTouchMove(event);
-});
+startButton && startButton.addEventListener('click', startGame);
+continueBtn && continueBtn.addEventListener('click', () => showSection('reveal'));
+letterButton && letterButton.addEventListener('click', () => showSection('letter'));
+viewGalleryBtn && viewGalleryBtn.addEventListener('click', () => showSection('gallery'));
+seeCakeBtn && seeCakeBtn.addEventListener('click', () => showSection('cake'));
+celebrateBtn && celebrateBtn.addEventListener('click', () => showSection('final'));
+replayBtn && replayBtn.addEventListener('click', () => window.location.reload());
 
 setTimeout(() => {
   hideLoader();
